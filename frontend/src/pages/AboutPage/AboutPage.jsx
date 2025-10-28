@@ -1,8 +1,6 @@
 import React from 'react';
 import './AboutPage.css';
-
 import aboutImg from '../../assets/introducao.jpg';
-
 import HeroSecond from '../../components/HeroSecond/HeroSecond';
 import ValuesSection from '../../components/Values/Values.jsx';
 
@@ -21,7 +19,7 @@ function AboutPage() {
 
         <div className="about-info-container">
           <div className="about-info-img">
-            <img src={aboutImg} alt="imagem do sobre nós" />
+            <img src={aboutImg} alt="Sobre a Parkmoveis" />
           </div>
           <div className="about-info-txt">
             <p>

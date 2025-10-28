@@ -1,56 +1,43 @@
-/* Container geral da página */
+/* Mobile First Approach */
 .catalog-page {
-  /* Se você tiver uma cor de fundo geral para o site, coloque aqui */
-  background-color: #f0f2f5; /* Um cinza bem claro para o fundo da página */
+  background-color: #f0f2f5;
 }
 
-/* O banner marrom que você já tem */
-.catalog-banner {
-  background-color: #4a2c1a; /* Seu tom de marrom */
-  color: white;
-  text-align: center;
-  padding: 80px 20px;
-  height: 300px; /* Aumentar a altura para dar espaço para a sobreposição */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.catalog-banner h1 {
-  font-size: 4rem;
-}
-
-/* O container branco flutuante */
 .catalog-container {
   max-width: 1400px;
-  margin: 0 auto; /* Centraliza o container */
+  margin: 0 auto;
   background-color: white;
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-
-  /* A MÁGICA DA SOBREPOSIÇÃO */
-  margin-top: -100px; /* Puxa o container para cima */
-  position: relative; /* Garante que ele fique acima de outros elementos */
+  border-radius: 12px;
+  padding: 20px 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin-top: -50px;
+  position: relative;
   z-index: 10;
 }
 
-/* O novo cabeçalho com título e busca */
 .catalog-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 25px;
   padding-bottom: 20px;
   border-bottom: 1px solid #e0e0e0;
 }
 
+.catalog-header__title {
+  text-align: center;
+}
+
 .catalog-header__title h2 {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
+
 .catalog-header__title p {
-  margin: 0;
+  margin: 0.5rem 0 0 0;
   color: #6c757d;
+  font-size: 0.95rem;
 }
 
 .catalog-header__search {
@@ -58,36 +45,140 @@
   border: 1px solid #ced4da;
   border-radius: 8px;
   overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
 }
+
 .catalog-header__search input {
   border: none;
-  padding: 10px 15px;
+  padding: 12px 15px;
   font-size: 1rem;
   outline: none;
+  flex-grow: 1;
+  width: 100%;
 }
+
 .catalog-header__search .btn-search {
   color: white;
   border: none;
-  padding: 0 15px;
+  padding: 0 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #8B4513;
+  min-width: 50px;
 }
 
-/* Estilos antigos que continuam válidos */
 .catalog-main-content {
   display: flex;
-  gap: 30px;
-}
-.catalog-page__filters {
-  flex-basis: 250px;
-  flex-shrink: 0;
-}
-.catalog-page__grid {
-  flex-grow: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  flex-direction: column;
   gap: 25px;
+}
+
+.catalog-page__filters {
+  width: 100%;
+}
+
+.catalog-page__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Loading state para mobile */
+.catalog-container p {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 1.1rem;
+  color: #6c757d;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .catalog-container {
+    padding: 25px;
+    border-radius: 16px;
+    margin-top: -80px;
+  }
+  
+  .catalog-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+  
+  .catalog-header__title {
+    text-align: left;
+    flex: 1;
+  }
+  
+  .catalog-header__title h2 {
+    font-size: 1.8rem;
+  }
+  
+  .catalog-header__search {
+    margin: 0;
+    max-width: 300px;
+  }
+  
+  .catalog-page__grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .catalog-container {
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: -100px;
+  }
+  
+  .catalog-main-content {
+    flex-direction: row;
+    gap: 30px;
+  }
+  
+  .catalog-page__filters {
+    flex-basis: 250px;
+    flex-shrink: 0;
+  }
+  
+  .catalog-page__grid {
+    flex-grow: 1;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+  }
+  
+  .catalog-header__title h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Ajustes para telas muito pequenas */
+@media (max-width: 360px) {
+  .catalog-container {
+    padding: 15px 10px;
+    border-radius: 8px;
+    margin-top: -30px;
+  }
+  
+  .catalog-page__grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .catalog-header__title h2 {
+    font-size: 1.3rem;
+  }
+  
+  .catalog-header__search input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
 }

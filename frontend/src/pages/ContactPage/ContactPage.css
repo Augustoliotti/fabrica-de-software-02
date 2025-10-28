@@ -1,15 +1,17 @@
+/* Mobile First Approach */
 .contact-section {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  margin-block: 5rem;
-  /* border: 1px dashed red; */
-  margin-inline: 20%;
+  margin-block: 3rem;
+  margin-inline: 5%;
+  padding: 0 1rem;
 }
 
 .contact-title {
   text-align: center;
+  width: 100%;
 }
 
 .contact-title h3,
@@ -17,34 +19,40 @@
   text-transform: uppercase;
   color: #ff7618;
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
 }
 
 .contact-title h2,
 .contact-quote-title h2 {
-  padding-block: 0.8rem;
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 1rem;
 }
 
 .contact-title p,
 .contact-quote-title p {
-  max-width: 450px;
+  max-width: 100%;
   opacity: 0.6;
-  font-size: 0.9;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 auto;
 }
 
 .contact-cards-container {
-  margin-top: 4rem;
-  margin-bottom: 3rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 300px;
 }
 
 .contact-card {
-  height: 200px;
-  width: 250px;
+  height: 140px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -52,64 +60,145 @@
   border-radius: 10px;
   cursor: pointer;
   color: #eee;
-  background:
-    radial-gradient(circle at top right, #7a3b18 0%, transparent 60%), #0a0a0a;
-  /* radial-gradient(circle at top right, #121212 0%, transparent 60%), #424243; */
+  background: radial-gradient(circle at top right, #7a3b18 0%, transparent 60%), #0a0a0a;
   transition: transform 0.3s ease;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .contact-card a {
   color: #ff7618;
-  font-size: 2rem;
+  font-size: 1.8rem;
   text-decoration: none;
+  margin-bottom: 0.5rem;
 }
 
 .contact-card h2 {
   font-weight: 400;
   opacity: 0.9;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  margin: 0.2rem 0;
+  text-align: center;
 }
 
 .contact-card span {
-  padding-top: 10px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #eee;
   opacity: 0.5;
+  text-align: center;
 }
 
 .contact-card:hover {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .contact-map {
-  margin-inline: 15%;
   width: 100%;
-  padding-inline: 20px;
+  margin: 2rem 0;
+  padding: 0;
 }
 
 .contact-quote {
   width: 100%;
   display: flex;
-  margin-inline: 15%;
-  /* border: 1px dashed red; */
+  flex-direction: column;
+  margin: 2rem 0;
 }
 
 .contact-quote-left {
-  width: 40%;
+  width: 100%;
   display: flex;
   justify-content: center;
-  padding-block: 3rem;
+  padding: 1.5rem 0;
+  text-align: center;
 }
 
 .arrow-right {
   color: #ff7618;
-  font-size: 5rem;
+  font-size: 2.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-top: 1rem;
+  transform: rotate(90deg); /* Seta para baixo no mobile */
 }
 
 .contact-quote-right {
-  width: 60%;
+  width: 100%;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .contact-section {
+    margin-inline: 8%;
+    margin-block: 4rem;
+  }
+  
+  .contact-cards-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 600px;
+  }
+  
+  .contact-card {
+    height: 160px;
+  }
+  
+  .contact-map {
+    margin-inline: 5%;
+  }
+  
+  .contact-quote {
+    flex-direction: row;
+    margin-inline: 5%;
+  }
+  
+  .contact-quote-left {
+    width: 40%;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 2rem 0;
+  }
+  
+  .arrow-right {
+    font-size: 3.5rem;
+    transform: rotate(0deg); /* Seta normal na horizontal */
+    justify-content: flex-start;
+  }
+  
+  .contact-quote-right {
+    width: 60%;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .contact-section {
+    margin-inline: 15%;
+    margin-block: 5rem;
+  }
+  
+  .contact-cards-container {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: none;
+    gap: 2rem;
+  }
+  
+  .contact-card {
+    height: 200px;
+    width: 250px;
+  }
+  
+  .contact-card a {
+    font-size: 2rem;
+  }
+  
+  .contact-title h2,
+  .contact-quote-title h2 {
+    font-size: 2.2rem;
+  }
+  
+  .arrow-right {
+    font-size: 5rem;
+  }
 }
